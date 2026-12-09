@@ -1,101 +1,114 @@
-# 🛠️ CRM-Clientes 🌟  
-**"Administra tus clientes de manera eficiente y organizada"**
+<div align="center">
+
+# 🧩 CRM de Clientes
+
+### Interfaz web para organizar y administrar contactos
+
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+
+**Proyecto frontend para consultar, registrar, editar y eliminar clientes a través de una API REST.**
+
+</div>
 
 ---
 
-## 📖 Descripción del Proyecto  
-CRM-Clientes es una aplicación web minimalista diseñada para gestionar la información de clientes de manera fácil y efectiva. Permite agregar, editar, eliminar y visualizar información detallada de tus clientes en una interfaz moderna y amigable. 🚀
+## Descripción
+
+CRM de Clientes es una aplicación React para administrar registros de clientes desde una interfaz sencilla. El frontend consume un servicio REST configurable mediante la variable de entorno `VITE_API_URL`.
+
+El repositorio incluye un archivo `db.json` con registros de ejemplo que puede utilizarse con JSON Server durante el desarrollo.
+
+## Funcionalidades
+
+- Listado y consulta de clientes.
+- Alta de nuevos registros.
+- Edición de datos existentes.
+- Eliminación de clientes.
+- Navegación entre las vistas principales.
+- Validaciones de formularios y mensajes de error.
+
+## Tecnologías
+
+- **React 18:** interfaz de usuario.
+- **Vite 6:** desarrollo y compilación.
+- **React Router:** navegación.
+- **Tailwind CSS:** estilos.
+- **JSON Server:** opción para exponer `db.json` como API REST local.
+
+## 🚀 Instalación
+
+### Requisitos
+
+- Node.js 18 o superior.
+- npm.
+
+### 1. Clonar e instalar
+
+~~~bash
+git clone https://github.com/KevPatterson/CRM-en-React.git
+cd CRM-en-React
+npm install
+~~~
+
+### 2. Iniciar la API local de ejemplo
+
+En una terminal:
+
+~~~bash
+npx json-server --watch db.json --port 3000
+~~~
+
+JSON Server expone la colección `clientes` en:
+
+~~~text
+http://localhost:3000/clientes
+~~~
+
+### 3. Configurar el frontend
+
+Crea un archivo `.env` en la raíz:
+
+~~~env
+VITE_API_URL=http://localhost:3000/clientes
+~~~
+
+### 4. Iniciar React
+
+En otra terminal:
+
+~~~bash
+npm run dev
+~~~
+
+Abre la dirección local indicada por Vite (normalmente `http://localhost:5173`).
+
+### Scripts disponibles
+
+~~~bash
+npm run dev      # Servidor de desarrollo
+npm run build    # Compilación de producción
+npm run preview  # Vista previa del build
+npm run lint     # Revisión con ESLint
+~~~
+
+## Configuración de la API
+
+`VITE_API_URL` debe apuntar a una colección REST compatible con las operaciones utilizadas por el frontend: GET, POST, PUT y DELETE.
+
+Las variables con prefijo `VITE_` se incorporan al código del navegador durante la compilación. No coloques contraseñas, tokens privados ni claves secretas en ellas.
+
+## Datos de ejemplo y privacidad
+
+El archivo `db.json` incluye registros de demostración. Antes de publicar o desplegar el proyecto, sustituye cualquier información que pueda parecer un dato personal real por datos ficticios. No utilices este servidor local como backend de producción ni expongas información real sin controles de acceso adecuados.
 
 ---
 
-## ⚡ Características y Funcionalidades  
-- 🧾 **Gestión de clientes**: Agregar, editar, eliminar y listar clientes.
-- 🎨 **Interfaz moderna y responsiva**: Compatible con dispositivos móviles y de escritorio.
-- 🔎 **Validaciones integradas**: Evita errores al capturar información.
-- 🌟 **Experiencia de usuario fluida**: Animaciones y efectos modernos.
+<div align="center">
 
----
+Desarrollado por **[Kevin Reinaldo Patterson Forján](https://github.com/KevPatterson)**
 
-## 🚀 Tecnologías Utilizadas  
-Este proyecto fue construido utilizando las siguientes tecnologías:  
-- ⚛️ **React**: Biblioteca de JavaScript para construir interfaces de usuario.
-- 🌐 **React Router DOM**: Navegación y manejo de rutas dinámicas.
-- 💅 **Tailwind CSS**: Framework de diseño para estilos modernos y responsivos.
-- 🛠️ **JSON Server**: API REST para gestionar datos de clientes.
-- 🎨 **React Icons**: Iconos modernos para mejorar la experiencia visual.
+[Repositorio](https://github.com/KevPatterson/CRM-en-React)
 
----
-
-## 💻 Instalación  
-Sigue estos pasos para instalar y ejecutar el proyecto en tu máquina local:
-
-1. Clona este repositorio:  
-   ```bash
-   git clone https://github.com/tu-usuario/CRM-Clientes.git
-   ```
-
-2. Navega al directorio del proyecto:  
-   ```bash
-   cd CRM-Clientes
-   ```
-
-3. Instala las dependencias:  
-   ```bash
-   npm install
-   ```
-
-4. Inicia el servidor de desarrollo:  
-   ```bash
-   npm run dev
-   ```
-
-5. Inicia JSON Server para la API:  
-   ```bash
-   npx json-server --watch db.json --port 3000
-   ```
-
-6. Abre tu navegador y accede a:  
-   ```
-   http://localhost:5173
-   ```
-
----
-
-## 🛠️ Cómo Ejecutar el Proyecto  
-
-1. Asegúrate de que el servidor JSON Server está corriendo:  
-   ```bash
-   npx json-server --watch db.json --port 3000
-   ```
-
-2. Abre otra terminal para ejecutar el proyecto React:  
-   ```bash
-   npm run dev
-   ```
-
-3. ¡Listo! Ahora puedes interactuar con la aplicación desde tu navegador.
-
----
-
-## 🤝 Cómo Contribuir  
-¡Contribuir a este proyecto es bienvenido y apreciado! Sigue estos pasos para colaborar:
-
-1. Haz un fork del repositorio.  
-2. Crea una rama con tu nueva funcionalidad o corrección:  
-   ```bash
-   git checkout -b nombre-de-tu-rama
-   ```
-3. Realiza tus cambios y haz un commit:  
-   ```bash
-   git commit -m "Descripción de tu cambio"
-   ```
-4. Sube tus cambios al fork:  
-   ```bash
-   git push origin nombre-de-tu-rama
-   ```
-5. Abre un pull request desde tu fork hacia el repositorio original.  
-6. ¡Gracias por tu contribución! 🙌
-
----
-
-### ¡Gracias por visitar este proyecto! 🥳  
+</div>
